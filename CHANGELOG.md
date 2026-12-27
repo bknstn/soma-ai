@@ -5,6 +5,14 @@ Semantic Versioning. See [the release guide](docs/releases.md).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-27
+
+### Fixed
+
+- Skip the assistant timer when no follow-up sources are configured. Restart
+  the gateway after setting `sources: []` to stop scheduled checks while
+  keeping conversational tools and greeting-based session boundaries available.
+
 ## [0.3.1] - 2026-11-28
 
 ### Fixed

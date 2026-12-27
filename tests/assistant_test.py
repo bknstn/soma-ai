@@ -410,8 +410,9 @@ class AssistantTest(unittest.TestCase):
     def test_new_day_resets_only_once_and_continues_original_message(self):
         async def scenario():
             self.runner._gateway_loop = asyncio.get_running_loop()
-            # Avoid launching a real minute timer in this hook contract.
-            with patch.object(self.service, "start"), patch.object(component.time, "time", return_value=self.now):
+            self.ctx.config["sources"] = []
+            with patch.object(component.time, "time", return_value=self.now):
+                self.service.start(self.runner)
                 self.service.state.update(self.owner, lambda value: value.update(message=1, day="2026-10-26", session="synthetic-session"))
                 evt = event("2", "доброе утро")
                 self.service.ingress(event=evt, gateway=self.runner)
@@ -426,6 +427,7 @@ class AssistantTest(unittest.TestCase):
                     self.service.ingress(event=evt, gateway=self.runner)
                     await self.service.admitted(session_key="route-1001", platform="telegram", source=evt.source.to_dict(), message_id="2", text=evt.text)
                 self.assertEqual(calls, [("route-1001", "synthetic-session")])
+                self.assertEqual(self.ctx.tasks, [])
                 self.assertEqual(self.service.state.get(self.owner)["session"], "new-session")
         asyncio.run(scenario())
 

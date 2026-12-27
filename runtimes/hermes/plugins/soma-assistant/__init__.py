@@ -123,7 +123,8 @@ class Assistant:
         return delivery.Gate(self.home.parent / "soma-heartbeat", owner, policy)
 
     def start(self, runner):
-        if self.closed or not settings(self.ctx) or runner is None or runner.config.multiplex_profiles:
+        config = settings(self.ctx)
+        if self.closed or not config or not config["sources"] or runner is None or runner.config.multiplex_profiles:
             return
         def launch():
             if not self.closed and (self.task is None or self.task.done()):

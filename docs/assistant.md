@@ -6,6 +6,8 @@ The opt-in `soma-assistant` component integrates [context management](context-ma
 
 Run `npm run runtime:setup` with an explicit, isolated `SOMA_RUNTIME_HOME`. Setup installs the plugin, its exact delivery-gate copy, and a native `gateway:startup` hook. Installation preserves settings, YAML comments, explicit disablement and existing state. It creates no subscriptions, enables no behavior and installs no cron jobs. The startup bridge starts one plugin-supervised timer only when the component is enabled; repeated startup and reload cannot duplicate it. Native plugin unload cancels the timer. After a restart, the timer resumes persisted subscriptions without waiting for a new message.
 
+Set `sources: []` and restart the gateway to stop the timer while keeping conversational continuity and greeting-based session boundaries available.
+
 While the gateway is idle, merge this neutral example into its private `hermes-home/config.yaml`, preserving other plugin entries:
 
 ```yaml
